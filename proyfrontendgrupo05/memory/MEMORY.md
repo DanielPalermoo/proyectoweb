@@ -1,0 +1,1 @@
+- [Zoneless change detection](zoneless-change-detection.md) — async subscribe updates need signals or cdr.detectChanges(), else the view won't repaint (looks like a "slow endpoint")

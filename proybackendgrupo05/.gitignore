@@ -1,0 +1,33 @@
+# Dependencias de Node 
+/node_modules
+/npm-debug.log*
+/yarn-error.log*
+
+# Archivos de configuración local y claves secretas
+.env
+.env.*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Datos persistentes de Docker 
+/postgres_data/
+
+# Archivos del sistema operativo u editores de código
+.DS_Store
+/.idea/
+/.vscode/
+
+# Archivos de guidelines IA
+CLAUDE.md
+
+# Archivos para Google Calendar API
+# Credenciales de cuenta de servicio de Google
+/tpfinalweb-*.json
+/*service-account*.json
+google-service-account*.json
+# Build
+/dist/
+/coverage/

@@ -1,0 +1,74 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-body">
+    <div class="row justify-content-center w-100">
+        <div class="col-10 col-sm-8 col-md-6 col-lg-4">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-body-secondary">
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-4">
+                        <div class="bg-primary text-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-2 shadow"
+                            style="width: 60px; height: 60px;">
+                            <i class="bi bi-box-seam fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold text-body mb-1">¡Hola de nuevo!</h3>
+                        <p class="text-muted small">Ingresá tus credenciales para acceder al sistema</p>
+                    </div>
+
+                    <form (submit)="$event.preventDefault()">
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control rounded-3" id="userInput"
+                                placeholder="name@example.com" autocomplete="username" name="empleado" [(ngModel)]="empleado.email">
+                            <label for="userInput" class="text-muted small">Correo electrónico</label>
+                        </div>
+
+                        <div class="form-floating mb-2">
+                            <input type="password" class="form-control rounded-3" id="passwordInput"
+                                placeholder="Password" autocomplete="current-password" name="password" [(ngModel)]="empleado.password">
+                            <label for="passwordInput" class="text-muted small">Contraseña</label>
+                        </div>
+                        <button type="submit"
+                            class="btn btn-primary btn-lg w-100 rounded-3 fw-bold mb-3 shadow-sm py-2" (click)="loginEmpleado()">
+                            Iniciar Sesión
+                        </button>
+                    </form>
+
+                    <div class="d-flex align-items-center my-4">
+                        <hr class="flex-grow-1 text-muted opacity-25 m-0">
+                        <span class="mx-3 text-muted small text-uppercase fw-semibold tracking-wider"
+                            style="font-size: 0.75rem;">O ingresar con</span>
+                        <hr class="flex-grow-1 text-muted opacity-25 m-0">
+                    </div>
+                    <div id="g_id_onload" [attr.data-client_id]="clientId" data-context="signin" data-ux_mode="popup"
+                        data-callback="handleCredentialResponse" data-auto_prompt="false">
+                    </div>
+
+                    <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline"
+                        data-text="signin_with" data-size="large" data-logo_alignment="left">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal" tabindex="-1" role="dialog" [ngStyle]="{'display': mensajeLogin ? 'block' : 'none'}">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Error de Autenticación</h5>
+                <button type="button" class="close" (click)="cerrarModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>{{ mensajeLogin }}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade show" [ngStyle]="{'display': mensajeLogin ? 'block' : 'none'}"></div>

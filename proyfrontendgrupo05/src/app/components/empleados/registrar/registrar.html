@@ -1,0 +1,54 @@
+<div class="container mt-4">
+  <h2>Registrar Empleado</h2>
+  <form #empleadoForm="ngForm" (ngSubmit)="registrarEmpleado(empleadoForm)">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input type="text" class="form-control" id="nombre" name="nombre" [(ngModel)]="empleado.name" required>
+    </div>
+    <div class="mb-3">
+      <label for="apellido" class="form-label">Apellido</label>
+      <input type="text" class="form-control" id="apellido" name="apellido" [(ngModel)]="empleado.lastname" required>
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" [(ngModel)]="empleado.email" required>
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Contraseña</label>
+      <input type="password" class="form-control" id="password" name="password" [(ngModel)]="empleado.password" required>
+    </div>
+    <div class="mb-3">
+      <label for="rol" class="form-label">Rol</label>
+      <select class="form-select" id="rol" name="rol" [(ngModel)]="empleado.rol" required>
+        <option value="" disabled>Seleccione un rol</option>
+        <option value="ADMIN">ADMIN</option>
+        <option value="SUPERVISOR">SUPERVISOR</option>
+        <option value="EMPLEADO">EMPLEADO</option>
+      </select>
+    </div>
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" id="estado" name="estado" [(ngModel)]="empleado.estado">
+      <label class="form-check-label" for="estado">Activo</label>
+    </div>
+    <button type="submit" class="btn btn-success">Agregar</button>
+  </form>
+</div>
+
+<!-- Modal de Mensaje -->
+<div class="modal" tabindex="-1" role="dialog" [style.display]="showMessageModal ? 'block' : 'none'">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ messageModalTitle }}</h5>
+      </div>
+      <div class="modal-body text-center">
+        <p>{{ messageModalText }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="closeMessageModal()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop fade show" *ngIf="showMessageModal"></div>

@@ -1,0 +1,48 @@
+<div class="container mt-4" *ngIf="!cargando; else cargandoTemplate">
+	<h2>Editar Empleado</h2>
+	<form #empleadoForm="ngForm" (ngSubmit)="actualizarEmpleado(empleadoForm)">
+		<div class="mb-3">
+			<label for="nombre" class="form-label">Nombre</label>
+			<input type="text" class="form-control" id="nombre" name="nombre" [(ngModel)]="empleado.name" required>
+		</div>
+
+		<div class="mb-3">
+			<label for="apellido" class="form-label">Apellido</label>
+			<input type="text" class="form-control" id="apellido" name="apellido" [(ngModel)]="empleado.lastname" required>
+		</div>
+
+		<div class="mb-3">
+			<label for="email" class="form-label">Email</label>
+			<input type="email" class="form-control" id="email" name="email" [(ngModel)]="empleado.email" required>
+		</div>
+
+		<div class="mb-3">
+			<label for="password" class="form-label">Contraseña</label>
+			<input type="password" class="form-control" id="password" name="password" [(ngModel)]="empleado.password" required>
+		</div>
+
+		<div class="mb-3">
+			<label for="rol" class="form-label">Rol</label>
+			<select class="form-select" id="rol" name="rol" [(ngModel)]="empleado.rol" required>
+				<option value="" disabled>Seleccione un rol</option>
+				<option value="ADMIN">ADMIN</option>
+				<option value="SUPERVISOR">SUPERVISOR</option>
+				<option value="EMPLEADO">EMPLEADO</option>
+			</select>
+		</div>
+
+		<div class="mb-3 form-check">
+			<input type="checkbox" class="form-check-input" id="estado" name="estado" [(ngModel)]="empleado.estado">
+			<label class="form-check-label" for="estado">Activo</label>
+		</div>
+
+		<button type="submit" class="btn btn-primary">Actualizar</button>
+	</form>
+</div>
+
+<ng-template #cargandoTemplate>
+	<div class="container mt-4">
+		<h2>Editar Empleado</h2>
+		<p>Cargando empleado...</p>
+	</div>
+</ng-template>

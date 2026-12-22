@@ -1,0 +1,63 @@
+<div class="container my-5">
+  <div class="hero-banner text-dark p-5 mb-4 rounded-4 shadow">
+    <div class="container-fluid py-5">
+      <h1 class="display-5 fw-bold">Bienvenido al Sistema de Inventarios</h1>
+      <p class="col-md-8 fs-4">
+        Gestiona eficientemente tus productos, controla las existencias y optimiza
+        tus procesos logísticos en un solo lugar.
+      </p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <div class="col-md-6" *ngIf="loginApi.userLoggedIn() && (loginApi.isAdmin() || loginApi.isSupervisor())">
+      <div class="h-100 p-5 text-white bg-dark rounded-3 shadow">
+        <h2>Dashboard</h2>
+        <p>
+          Visualiza estadísticas, gráficos e indicadores generales del sistema.
+        </p>
+        <a routerLink="/dashboard" class="btn btn-light">
+          Ir al Dashboard
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-6" *ngIf="loginApi.userLoggedIn() && loginApi.isAdmin()">
+      <div class="h-100 p-5 bg-body-tertiary border rounded-3 shadow">
+        <h2>Registrar Empleado</h2>
+        <p>
+          Da de alta nuevos empleados y administra sus permisos de acceso.
+        </p>
+        <a routerLink="/registrar-empleado" class="btn btn-success">
+          Registrar empleado
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-6" *ngIf="loginApi.userLoggedIn()">
+      <div class="h-100 p-5 text-dark bg-primary rounded-3 shadow">
+        <h2>Pedidos</h2>
+        <p>
+          Consulta el historial de pedidos y realiza el seguimiento de cada uno.
+        </p>
+        <a routerLink="/historial-pedidos" class="btn btn-dark">
+          Ver pedidos
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-6" *ngIf="loginApi.userLoggedIn()">
+      <div class="h-100 p-5 bg-body-tertiary border rounded-3 shadow">
+        <h2>Productos</h2>
+        <p>
+          Consulta y administra el inventario de productos disponibles.
+        </p>
+        <a routerLink="/productos" class="btn btn-primary">
+          Ver productos
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

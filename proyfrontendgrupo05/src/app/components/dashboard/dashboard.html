@@ -1,0 +1,326 @@
+<div class="dashboard-container">
+
+  <div class="dashboard-header">
+
+    <div>
+
+      <h1>Dashboard de Inventario</h1>
+
+      <p>Panel de métricas y estadísticas del sistema.</p>
+
+    </div>
+
+    <div class="acciones">
+
+      <button
+        class="btn btn-excel"
+        (click)="exportarExcel()">
+
+        Exportar Excel
+
+      </button>
+
+      <button
+        class="btn btn-pdf"
+        (click)="exportarPDF()">
+
+        Exportar PDF
+
+      </button>
+
+    </div>
+
+  </div>
+
+  @if (cargando) {
+
+    <div class="estado">
+
+      Cargando información...
+
+    </div>
+
+  } @else if (error) {
+
+    <div class="estado error">
+
+      Error al obtener los datos.
+
+    </div>
+
+  } @else {
+
+    <!-- KPI -->
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+
+        <span class="titulo">Productos</span>
+
+        <h2>{{ resumen.productos.total }}</h2>
+
+        <small>{{ resumen.productos.activos }} activos</small><br>
+        <small>{{ resumen.productos.inactivos }} inactivos</small>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <span class="titulo">Distribuidores</span>
+
+        <h2>{{ resumen.distribuidores.total }}</h2>
+
+        <small>{{ resumen.distribuidores.activos }} activos</small><br>
+        <small>{{ resumen.distribuidores.inactivos }} inactivos</small>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <span class="titulo">Empleados</span>
+
+        <h2>{{ resumen.empleados.total }}</h2>
+
+        <small>{{ resumen.empleados.activos }} activos</small><br>
+        <small>{{ resumen.empleados.inactivos }} inactivos</small>
+
+      </div>
+
+      <div class="kpi-card">
+
+        <span class="titulo">Bodegas</span>
+      
+        <h2>{{ resumen.bodegas.total }}</h2>
+
+        <small>{{ resumen.bodegas.activas }} activas</small><br>
+        <small>{{ resumen.bodegas.inactivas }} inactivas</small>            
+      
+      </div>      
+
+    </div>
+
+    <!-- Gráficos -->
+
+    <div class="graficos-grid">
+
+      <div class="card">
+
+        <h3>Productos por Distribuidor</h3>
+
+        <canvas id="graficoDistribuidor"></canvas>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Estado del Stock</h3>
+
+        <canvas id="graficoStock"></canvas>
+
+      </div>
+
+      <div class="card">
+
+        <div class="grafico-header">
+      
+          <h3>Entradas Mensuales</h3>
+      
+          <div class="selector-anio">
+      
+            <button
+              class="btn-anio"
+              (click)="cambiarAnio(-1)">
+              ←
+            </button>
+      
+      
+            <span>
+              {{ anioSeleccionado }}
+            </span>
+      
+      
+            <button
+              class="btn-anio"
+              (click)="cambiarAnio(1)">
+              →
+            </button>
+      
+          </div>
+      
+        </div>
+      
+      
+        <canvas id="graficoEntradasMensuales"></canvas>
+      
+      </div>
+
+    </div>
+
+    <!-- Tabla -->
+    <div class="tabla-layout">
+
+      <!-- Filtros -->
+
+      <div class="card filtros">
+
+        <h3>Filtros</h3>
+
+        <h4>Stock</h4>
+
+        <div class="stock-grid">
+
+          <label>
+            <input
+              type="radio"
+              name="stock"
+              value=""
+              [(ngModel)]="stock">
+            Todos
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="stock"
+              value="sin"
+              [(ngModel)]="stock">
+            Sin stock
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="stock"
+              value="bajo"
+              [(ngModel)]="stock">
+            Stock bajo
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="stock"
+              value="normal"
+              [(ngModel)]="stock">
+            Stock normal
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="stock"
+              value="alto"
+              [(ngModel)]="stock">
+            Stock alto
+          </label>
+
+        </div>
+
+        <hr>
+
+        <h4>Distribuidor</h4>
+
+        <select
+          [(ngModel)]="distribuidor">
+
+          <option value="">Todos</option>
+
+          @for (d of distribuidores; track d.nombre) {
+            <option [value]="d.nombre">
+              {{ d.nombre }}
+            </option>
+          }
+
+        </select>
+
+        <hr>
+
+        <h4>Precio</h4>
+
+        <div class="precio-grid">
+
+          <input
+            type="text"
+            placeholder="Desde"
+            [(ngModel)]="precioDesde">
+        
+          <input
+            type="text"
+            placeholder="Hasta"
+            [(ngModel)]="precioHasta">
+        
+        </div>
+
+        <div class="filtros-acciones">
+
+          <button
+            class="btn-filtro"
+            type="button"
+            (click)="aplicarFiltros()">
+            Buscar
+          </button>
+
+          <button
+            class="btn-filtro"
+            type="button"
+            (click)="limpiarFiltros()">
+            Limpiar
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Tabla -->
+
+      <div class="card tabla-panel">
+
+        <h3>Productos Registrados</h3>
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar producto..."
+          [(ngModel)]="busqueda"
+          (keyup.enter)="aplicarFiltros()">
+
+        <ngx-datatable
+          class="material"
+
+          [rows]="filas"
+
+          [columns]="columnas"
+
+          [messages]="mensajesTabla"
+
+          [columnMode]="'flex'"
+
+          [headerHeight]="50"
+
+          [footerHeight]="50"
+
+          [rowHeight]="50"
+
+          [count]="totalRegistros"
+
+          [offset]="pagina - 1"
+
+          [limit]="limite"
+
+          [externalPaging]="true"
+
+          [scrollbarH]="true"
+
+          (page)="cambiarPagina($event)">
+
+        </ngx-datatable>
+
+      </div>
+
+    </div>
+    
+
+  }
+
+</div>

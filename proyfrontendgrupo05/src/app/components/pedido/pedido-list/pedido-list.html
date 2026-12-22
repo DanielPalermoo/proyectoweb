@@ -1,0 +1,91 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0"><i class="bi bi-clipboard-data-fill me-2"></i> Historial de Pedidos</h3>
+            <span class="badge bg-primary fs-6">{{ listaPedidos.length }} Registros</span>
+        </div>
+
+        <div class="card-body p-4">
+
+            @if (cargando) {
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando pedidos...</span>
+                </div>
+                <p class="mt-2 text-secondary fw-semibold">Consultando base de datos en Postgres...</p>
+            </div>
+            } @else {
+
+            @if (listaPedidos.length > 0) {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle border">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 8%">N° Pedido</th>
+                            <th style="width: 15%">Fecha de Alta</th>
+                            <th style="width: 15%">Fecha Estimada de Llegada</th>
+                            <th style="width: 20%">Empleado Operador</th>
+                            <th style="width: 20%">Distribuidor</th>
+                            <th style="width: 25%">Artículos Solicitados</th>
+                            <th style="width: 12%" class="text-end">Total Estimado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (ped of listaPedidos; track ped.id) {
+                        <tr>
+                            <td>
+                                <a [routerLink]="['/pedido-detalle', ped.id]" class="fw-bold text-decoration-none">
+                                    <i class="bi bi-eye-fill me-1"></i> Ver #{{ ped.id }}
+                                </a>
+                            </td>
+                            <td>
+                                <small class="text-muted">
+                                    {{ ped.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                                </small>
+                            </td>
+                            <td>
+                                {{ ped.fechaEstimadaLlegada ? (ped.fechaEstimadaLlegada | date:'dd/MM/yyyy HH:mm') : 'Sin estimación' }}
+                            </td>
+                            <td>
+                                <i class="bi bi-person-badge text-secondary me-1">
+                                    </i>
+                                {{ ped.empleado.name || 'ID: ' + ped.empleadoId }}
+                            </td>
+                            <td>
+                                <span class="badge bg-outline-secondary border text-body">
+                                    {{ ped.distribuidor.nombre || 'ID: ' + ped.distribuidorId }}
+                                </span>
+                            </td>
+                            <td>
+                                <ul class="list-unstyled mb-0 ps-0" style="max-height: 100px; overflow-y: auto;">
+                                    @for (det of ped.detalles; track det.id) {
+                                    <li class="mb-1 small">
+                                        <i class="bi bi-box-seam text-success me-1"></i>
+                                        <span class="fw-semibold">{{ det.cantidad }} u.</span>
+                                        x {{ det.producto.nombre || 'Producto #' + det.productoId }}
+                                    </li>
+                                    }
+                                </ul>
+                            </td>
+                            <td class="text-end fw-bold text-success fs-5">
+                                $ {{ calcularTotalPedido(ped) | number:'1.2-2' }}
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            } @else {
+            <div class="alert alert-info text-center py-5 mb-0" role="alert">
+                <i class="bi bi-cloud-slash fs-1 d-block mb-3"></i>
+                <h4 class="alert-heading fw-bold">No se encontraron pedidos</h4>
+                <p class="mb-0 text-muted">Aún no se ha registrado ningún pedido en el sistema. ¡Utilizá el formulario
+                    para dar de alta el primero!</p>
+            </div>
+            }
+
+            }
+
+        </div>
+    </div>
+</div>

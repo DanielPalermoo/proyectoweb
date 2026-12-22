@@ -1,0 +1,206 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Productos</h2>
+
+    <button class="btn btn-primary" (click)="abrirModalNuevo()">
+      Nuevo producto
+    </button>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <label class="form-label">Buscar producto</label>
+    <input type="text" class="form-control" placeholder="Buscar por nombre, código de barra o distribuidor..."
+      [(ngModel)]="filtro" name="filtro">
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>QR</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Código</th>
+          <th>Distribuidor</th>
+          <th>Moneda del Proveedor</th>
+          <th>Precio proveedor</th>
+          <th>Precio local</th>
+          <th>Stock</th>
+          <th>Stock mínimo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of productosFiltrados">
+          <td>{{ p.id }}</td>
+
+          <td>
+            <img [src]="generarQr(p)" width="60" height="60" alt="QR producto">
+          </td>
+
+          <td>{{ p.nombre }}</td>
+          <td>{{ p.descripcion }}</td>
+          <td>{{ p.codigoBarra }}</td>
+          <td>{{ p.distribuidor?.nombre }}</td>
+          <td>{{ p.monedaProveedor }}</td>
+          <td>{{ p.precioProveedor }}</td>
+          <td>{{ p.precioLocal }}</td>
+          <td>{{ p.stock }}</td>
+          <td>{{ p.stockMinimo }}</td>
+
+          <td>
+            <button class="btn btn-warning btn-sm me-2" (click)="abrirModalEditar(p)">
+              Editar
+            </button>
+            @if (loginApi.userLoggedIn() && loginApi.isAdmin() || loginApi.isSupervisor()) {
+            <button class="btn btn-danger btn-sm" (click)="eliminarProducto(p.id)">
+              Eliminar
+            </button>}
+          </td>
+        </tr>
+
+        <tr *ngIf="productosFiltrados.length === 0">
+          <td colspan="12" class="text-center">
+            No se encontraron productos.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal producto -->
+<div class="modal fade" id="productoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <form (ngSubmit)="guardarProducto()">
+
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ editando ? 'Editar producto' : 'Nuevo producto' }}
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <!-- Crear producto -->
+          <div *ngIf="!editando" class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Código de barra</label>
+              <input class="form-control" [(ngModel)]="productoCreate.codigoBarra" name="codigoBarra" required>
+              <small class="text-muted">
+                Luego este dato se usará para completar información con la API.
+              </small>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Distribuidor</label>
+              <select class="form-select" [(ngModel)]="productoCreate.distribuidorId" name="distribuidorId" required>
+                <option [value]="0">Seleccione un distribuidor</option>
+                <option *ngFor="let d of distribuidores" [value]="d.id">
+                  {{ d.nombre }} - {{ d.moneda }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Precio proveedor</label>
+              <input type="number" class="form-control" [(ngModel)]="productoCreate.precioProveedor"
+                name="precioProveedor">
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Stock inicial</label>
+              <input type="number" class="form-control" [(ngModel)]="productoCreate.stock" name="stock">
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Stock mínimo</label>
+              <input type="number" class="form-control" [(ngModel)]="productoCreate.stockMinimo" name="stockMinimo">
+            </div>
+
+          </div>
+
+          <!-- Editar producto -->
+          <div *ngIf="editando" class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Distribuidor</label>
+              <select class="form-select" [(ngModel)]="productoUpdate.distribuidorId" name="editDistribuidorId"
+                required>
+                <option [value]="0">Seleccione un distribuidor</option>
+                <option *ngFor="let d of distribuidores" [value]="d.id">
+                  {{ d.nombre }} - {{ d.moneda }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Precio proveedor</label>
+              <input type="number" class="form-control" [(ngModel)]="productoUpdate.precioProveedor"
+                name="editPrecioProveedor">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Stock</label>
+              <input type="number" class="form-control" [(ngModel)]="productoUpdate.stock" name="editStock">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Stock mínimo</label>
+              <input type="number" class="form-control" [(ngModel)]="productoUpdate.stockMinimo" name="editStockMinimo">
+            </div>
+
+            <div class="alert alert-info">
+              Nombre, descripción, código de barra, moneda y precio local serán gestionados por el backend.
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" [disabled]="guardando">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn btn-primary" [disabled]="guardando">
+            <span *ngIf="guardando" class="spinner-border spinner-border-sm me-2"></span>
+            {{ guardando ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade show d-block" tabindex="-1" *ngIf="mostrarModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Operación exitosa</h5>
+          <button type="button" class="btn-close" (click)="mostrarModal = false"></button>
+        </div>
+
+        <div class="modal-body">
+          <p>{{ mensajeModal }}</p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" (click)="mostrarModal = false">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop fade show" *ngIf="mostrarModal"></div>

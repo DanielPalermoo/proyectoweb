@@ -1,0 +1,109 @@
+<div class="container mt-4">
+  <h2>Distribuidores</h2>
+
+  <form (ngSubmit)="guardarDistribuidor()" class="card p-3 mb-4">
+    <div class="row">
+      <div class="col-md-4 mb-2">
+        <label>Nombre</label>
+        <input class="form-control" [(ngModel)]="distribuidor.nombre" name="nombre" required>
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label>Email</label>
+        <input class="form-control" [(ngModel)]="distribuidor.email" name="email" required>
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label>Teléfono</label>
+        <input class="form-control" [(ngModel)]="distribuidor.telefono" name="telefono">
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label>Dirección</label>
+        <input class="form-control" [(ngModel)]="distribuidor.direccion" name="direccion">
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label>País</label>
+        <select class="form-select" name="pais" [(ngModel)]="distribuidor.pais" (change)="seleccionarPais()" required>
+          <option *ngFor="let pais of paises" [value]="pais.nombre">
+            {{ pais.nombre }}
+          </option>
+
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label>Moneda</label>
+        <select  class="form-select" name="moneda" [(ngModel)]="distribuidor.moneda" required>
+          <option *ngFor="let moneda of monedasDisponibles" [value]="moneda">
+            {{ moneda }}
+          </option>
+
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary mt-3" type="submit">
+      {{ editando ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+    <button class="btn btn-secondary mt-3 ms-2" type="button" (click)="limpiarFormulario()">
+      Cancelar
+    </button>
+  </form>
+
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>País</th>
+        <th>Moneda</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of distribuidores">
+        <td>{{ d.id }}</td>
+        <td>{{ d.nombre }}</td>
+        <td>{{ d.email }}</td>
+        <td>{{ d.pais }}</td>
+        <td>{{ d.moneda }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editarDistribuidor(d)">
+            Editar
+          </button>
+          @if (loginApi.userLoggedIn() && loginApi.isAdmin()) {
+          <button class="btn btn-danger btn-sm" (click)="eliminarDistribuidor(d.id)">
+            Eliminar
+          </button>}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="modal fade show d-block" tabindex="-1" *ngIf="mostrarModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Operación exitosa</h5>
+          <button type="button" class="btn-close" (click)="mostrarModal = false"></button>
+        </div>
+
+        <div class="modal-body">
+          <p>{{ mensajeModal }}</p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" (click)="mostrarModal = false">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop fade show" *ngIf="mostrarModal"></div>
+</div>

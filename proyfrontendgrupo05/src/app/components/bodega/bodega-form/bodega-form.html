@@ -1,0 +1,51 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-dark py-3">
+            <h3 class="card-title mb-0"><i class="bi bi-box-seam me-2"></i> Registrar Nueva Bodega</h3>
+        </div>
+
+        <div class="card-body p-4">
+            <h5 class="text-secondary border-bottom pb-2 mb-3">Ubicación física</h5>
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Pasillo</label>
+                    <input type="text" class="form-control" placeholder="Ej: A" [(ngModel)]="pasillo">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Estantería</label>
+                    <input type="text" class="form-control" placeholder="Ej: 03" [(ngModel)]="estanteria">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Nivel</label>
+                    <input type="number" class="form-control" min="1" [(ngModel)]="nivel">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Posición</label>
+                    <input type="number" class="form-control" min="1" [(ngModel)]="posicion">
+                </div>
+
+            </div>
+
+            <h5 class="text-secondary border-bottom pb-2 mb-3">Producto asignado</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">Producto</label>
+                    <app-producto-selector [(productoId)]="productoId"></app-producto-selector>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end border-top pt-3">
+                <button type="button" class="btn btn-primary btn-lg px-5 fw-bold"
+                    [disabled]="!pasillo || !estanteria || !productoId || nivel < 1 || posicion < 1"
+                    (click)="guardarBodega()">
+                    <i class="bi bi-cloud-arrow-up-fill me-2"></i> Guardar Bodega
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

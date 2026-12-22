@@ -1,0 +1,14 @@
+/* ============================================================
+   Estilos globales — el tema visual lo provee Bootswatch "Brite"
+   (node_modules/bootswatch/dist/brite/bootstrap.min.css, cargado
+   en angular.json). Aquí solo van ajustes mínimos que NO deben
+   pelear con el tema.
+   ============================================================ */
+
+/* Respetar preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

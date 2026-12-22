@@ -1,0 +1,60 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-dark py-3">
+            <h3 class="card-title mb-0"><i class="bi bi-search me-2"></i> Ubicaciones de un Producto en Bodega</h3>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-3 align-items-end mb-4">
+                <div class="col-md-9">
+                    <label class="form-label fw-semibold">Producto</label>
+                    <app-producto-selector [(productoId)]="productoId"></app-producto-selector>
+                </div>
+
+                <div class="col-md-3 d-grid">
+                    <button type="button" class="btn btn-primary fw-bold"
+                        [disabled]="!productoId"
+                        (click)="buscar()">
+                        <i class="bi bi-search me-2"></i> Buscar
+                    </button>
+                </div>
+            </div>
+
+            @if (resultados().length > 0) {
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Pasillo</th>
+                            <th>Estantería</th>
+                            <th class="text-center">Nivel</th>
+                            <th class="text-center">Posición</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (b of resultados(); track b.id) {
+                        <tr>
+                            <td>{{ b.pasillo }}</td>
+                            <td>{{ b.estanteria }}</td>
+                            <td class="text-center">{{ b.nivel }}</td>
+                            <td class="text-center">{{ b.posicion }}</td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger btn-sm" (click)="eliminarBodega(b.id)">
+                                    <i class="bi bi-trash3-fill"></i> Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            } @else if (busquedaRealizada()) {
+            <div class="alert alert-warning text-center py-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-4 d-block mb-2"></i>
+                Este producto no está almacenado en ninguna bodega.
+            </div>
+            }
+        </div>
+    </div>
+</div>

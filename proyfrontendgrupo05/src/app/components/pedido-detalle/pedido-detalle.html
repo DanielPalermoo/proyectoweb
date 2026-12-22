@@ -1,0 +1,85 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <button routerLink="/historial-pedidos" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Volver al Historial
+        </button>
+        <h3 class="text-body mb-0">Gestión de Pedido <span class="text-primary">#{{ pedidoId }}</span></h3>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            @if (cargando) {
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2 text-muted">Cargando ítems del pedido...</p>
+            </div>
+            } @else {
+
+            @if (detalles.length > 0) {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle border">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 10%">Cod. Prod</th>
+                            <th>Nombre del Artículo</th>
+                            <th style="width: 15%" class="text-end">Precio Unitario</th>
+                            <th style="width: 20%" class="text-center">Cantidad</th>
+                            <th style="width: 15%" class="text-end">Subtotal</th>
+                            <th style="width: 15%" class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (item of detalles; track item.productoId) {
+                        <tr>
+                            <td><span class="badge bg-secondary">#{{ item.productoId }}</span></td>
+                            <td class="fw-semibold">{{ item.producto.nombre || 'Producto Desconocido' }}</td>
+                            <td class="text-end">$ {{ item.producto.precioLocal | number:'1.2-2' }}</td>
+
+                            <td class="text-center">
+                                <div class="input-group input-group-sm justify-content-center mx-auto"
+                                    style="max-width: 120px;">
+                                    <input type="number" class="form-control text-center fw-bold"
+                                        [ngModel]="item.cantidad" #cantInput min="1">
+                                    <button class="btn btn-primary" type="button"
+                                        (click)="cambiarCantidad(item.productoId, +cantInput.value)">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                </div>
+                            </td>
+
+                            <td class="text-end fw-bold text-body">$ {{ calcularSubtotal(item) | number:'1.2-2' }}</td>
+
+                            <td class="text-center">
+                                @if (loginApi.userLoggedIn() && loginApi.isAdmin() || loginApi.isSupervisor()) {
+                                <button class="btn btn-outline-danger btn-sm" (click)="removerItem(item.productoId)">
+                                    <i class="bi bi-trash3-fill"></i> Eliminar
+                                </button>
+                                }
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <div class="text-end p-3 bg-body-tertiary rounded border px-5">
+                    <span class="text-muted text-uppercase small d-block fw-bold">Monto Total del Pedido</span>
+                    <span class="fs-3 fw-bold text-success">$ {{ calcularTotalFinal() | number:'1.2-2' }}</span>
+                </div>
+            </div>
+
+            } @else {
+            <div class="alert alert-warning text-center py-5 mb-0" role="alert">
+                <i class="bi bi-basket3 fs-1 d-block mb-2"></i>
+                <h5 class="fw-bold">Este pedido se encuentra vacío</h5>
+                <p class="text-muted mb-0">Todos los productos de este pedido fueron removidos del sistema.</p>
+            </div>
+            }
+
+            }
+
+        </div>
+    </div>
+</div>
